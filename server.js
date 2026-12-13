@@ -1,8 +1,11 @@
-require('dotenv').config({ path: './.env' });
-const express = require('express');
-const axios = require('axios');
+import express from 'express';
+import axios from 'axios';
+import dotenv from 'dotenv';
+
 const app = express();
 const PORT = 3000;
+
+dotenv.config();
 
 app.use(express.static('public'));
 

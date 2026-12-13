@@ -2,6 +2,7 @@
   "name": "previsao_do_tempo",
   "version": "1.0.0",
   "main": "server.js",
+  "type": "module",
   "scripts": {
     "build": "node build.js",
     "start": "node server.js"

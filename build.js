@@ -1,4 +1,4 @@
-const ClosureCompiler = require('google-closure-compiler').compiler;
+import ClosureCompiler from 'google-closure-compiler';
 
 const compilerConfig = {
   js: ['./public/script.js'],
