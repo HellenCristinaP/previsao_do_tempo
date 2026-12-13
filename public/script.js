@@ -1,3 +1,9 @@
+function button() {
+    const inputCity = document.querySelector("#nameCity").value;
+
+    questServer(inputCity);
+}
+
 async function questServer(inputCity) {
     const city = inputCity.trim();
     if (city === "") {
@@ -26,12 +32,6 @@ async function questServer(inputCity) {
         console.error("Erro ao buscar o clima:", error);
         alert("Não foi possível buscar o clima. Tente novamente.");
     }
-}
-
-function button() {
-    const inputCity = document.querySelector("#nameCity").value;
-
-    questServer(inputCity);
 }
 
 function getWeather(data) {
