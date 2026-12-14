@@ -36,16 +36,18 @@ async function questServer(inputCity) {
 
 function getWeather(data) {
     const display = document.querySelector("#dados");
+    const icon = data.weather[0].icon;
 
     display.style.display = "block";
 
-
-    const city = document.querySelector("#city").innerHTML = "Tempo em " + data.name;
-    const tempC = document.querySelector("#temp").innerHTML = "Temperatura: " + Math.floor(data.main.temp) + "°C";
-    const climate = document.querySelector("#climate").innerHTML = "Clima: " + data.weather[0].description;
-    const humidity = document.querySelector("#humidity").innerHTML = "Umidade: " + data.main.humidity + "%";
-    const favicon = document.querySelector("#favicon").href = `http://openweathermap.org/img/wn/${data.weather[0].icon}.png`;
-
+    document.querySelector("#city").textContent = "Tempo em " + data.name;
+    document.querySelector("#temp").textContent = "Temperatura: " + Math.floor(data.main.temp) + "°C";
+    document.querySelector("#climate").textContent = "Clima: " + data.weather[0].description;
+    document.querySelector("#humidity").textContent = "Umidade: " + data.main.humidity + "%";
+    if (/^\d{2}[dn]$/.test(icon)) {
+          document.querySelector("#favicon").href = `https://openweathermap.org/img/wn/${icon}.png`;
+    }
+    
     background(data);
 }
 
@@ -53,12 +55,12 @@ function background(data) {
     const body = document.querySelector("body");
     const temp = Math.round(data.main.temp);
 
-    if (temp < 15) {
-        body.style.background = "url('imgs/cold.jpg') no-repeat center center fixed";
+    if (temp < 10) {
+        body.style.background = "url('imgs/gelado.jpg') no-repeat center center fixed";
         body.style.backgroundSize = "cover";
     }
-    else if (temp < 10) {
-        body.style.background = "url('imgs/gelado.jpg') no-repeat center center fixed";
+    else if (temp < 15) {
+        body.style.background = "url('imgs/cold.jpg') no-repeat center center fixed";
         body.style.backgroundSize = "cover";
     }
     else if (temp < 20) {
