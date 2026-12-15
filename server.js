@@ -1,6 +1,7 @@
 import express from 'express';
 import axios from 'axios';
 import dotenv from 'dotenv';
+import rateLimit from 'express-rate-limit';
 
 const app = express();
 const PORT = 3000;
@@ -8,6 +9,13 @@ const PORT = 3000;
 dotenv.config();
 
 app.use(express.static('public'));
+app.use('/api/', rateLimit({
+  windowMs: 60 * 1000,
+  limit: 30,
+  standardHeaders: true,
+  legacyHeaders: false,
+  message: { error: 'Muitas requisições. Tente novamente em instantes.' }
+}));
 
 app.get('/api/weather', async (req, res) => {
   const city = req.query.city;
@@ -29,7 +37,8 @@ app.get('/api/weather', async (req, res) => {
         appid: apiKey,
         units: 'metric',
         lang: 'pt_br'
-      }
+      },
+      timeout: 5000
     });
     res.json(response.data);
   } catch (error) {

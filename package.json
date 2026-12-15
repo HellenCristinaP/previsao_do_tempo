@@ -11,10 +11,10 @@
     "axios": "^1.9.0",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
-    "google-closure-compiler": "^20260125.0.0"
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0"
   },
   "description": "Você digita a cidade, clica no botão de \"Buscar\" e aparece algumas informações. Como: Umidade, temperatura e clima.",
-  "devDependencies": {},
   "repository": {
     "type": "git",
     "url": "git+https://github.com/HellenCristinaP/previsao_do_tempo.git"
@@ -25,5 +25,8 @@
   "bugs": {
     "url": "https://github.com/HellenCristinaP/previsao_do_tempo/issues"
   },
-  "homepage": "https://github.com/HellenCristinaP/previsao_do_tempo#readme"
+  "homepage": "https://github.com/HellenCristinaP/previsao_do_tempo#readme",
+  "devDependencies": {
+    "google-closure-compiler": "^20261213.0.0"
+  }
 }
